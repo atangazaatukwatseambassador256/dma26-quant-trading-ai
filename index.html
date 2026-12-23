@@ -64,7 +64,7 @@
       </section>
 
       <section class="page" id="page-analyzer">
-        <div class="page-intro"><div class="eyebrow muted">CORE INTELLIGENCE TOOL</div><h1>AI Chart <em>Analyzer</em></h1><p>Upload a clear chart screenshot. Add its context to prepare an analysis request.</p></div>
+        <div class="page-intro"><div class="eyebrow muted">CORE INTELLIGENCE TOOL</div><h1>AI Chart <em>Analyzer</em></h1><p>Upload a clear chart screenshot. DMA 26 will classify the market, draw visible structure and prepare a proposed trade plan when the chart provides enough information.</p></div>
         <div class="analyzer-layout">
           <div class="panel upload-panel">
             <div class="panel-title"><div><span class="step-number">01</span><h3>Upload your chart</h3></div><span class="subtle-label">PNG · JPG · WEBP · MAX 10 MB</span></div>
@@ -77,11 +77,11 @@
               <label>Charting platform<select id="platform"><option>MetaTrader 5</option><option>TradingView</option><option>Exness</option><option>Other</option></select></label>
             </div>
             <label class="full-label">What would you like to understand? <textarea id="analysisQuestion" rows="3" placeholder="e.g. Identify the trend, key support/resistance and possible scenarios."></textarea></label>
-            <button class="button button-gold button-wide" id="prepareAnalysis">Prepare analysis request <span>→</span></button>
-            <p class="form-hint">Your image is previewed in this browser. A live AI analysis service has not yet been connected.</p>
-            <div class="notice" id="analysisNotice" role="status" hidden></div><div class="result-panel" id="analysisResult" hidden><h3>AI chart interpretation</h3><pre id="analysisText"></pre></div>
+            <button class="button button-gold button-wide" id="prepareAnalysis">Analyse chart & build trade plan <span>→</span></button>
+            <p class="form-hint">AI analysis requires the configured service. Exact levels are only provided when readable from the chart; screenshots do not provide a guaranteed live entry time.</p>
+            <div class="notice" id="analysisNotice" role="status" hidden></div><div class="result-panel analysis-output" id="analysisResult" hidden><h3>DMA 26 · VISUAL TRADE PLAN</h3><div id="signalSummary" class="signal-summary"></div><div class="chart-annotation-stage"><img id="analysisChartImage" alt="Chart with AI-drawn trendlines and trade levels"><svg id="chartAnnotations" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="AI chart annotations"></svg></div><div id="tradePlan" class="trade-plan"></div><div class="alert-controls"><button class="button button-ghost" id="monitorAlerts" type="button">Enable price alerts</button><span id="alertStatus" role="status">Price alerts are off.</span></div><h4>Analysis explanation</h4><pre id="analysisText"></pre></div>
           </div>
-          <aside class="panel analysis-side"><div class="side-orb">✧</div><div class="eyebrow muted">ANALYSIS FRAMEWORK</div><h3>What a structured review should cover</h3><ul class="check-list"><li><span>01</span> Trend & market structure</li><li><span>02</span> Support and resistance zones</li><li><span>03</span> Momentum and price behaviour</li><li><span>04</span> Fibonacci & liquidity context</li><li><span>05</span> Bullish, bearish and neutral scenarios</li><li><span>06</span> Risk, invalidation & trade planning</li></ul><div class="disclaimer-box">Analysis is probabilistic. No signal can guarantee profit. Always verify price levels against your live chart.</div></aside>
+          <aside class="panel analysis-side"><div class="side-orb">✧</div><div class="eyebrow muted">ANALYSIS FRAMEWORK</div><h3>What a structured review should cover</h3><ul class="check-list"><li><span>01</span> Trend & market structure</li><li><span>02</span> Support and resistance zones</li><li><span>03</span> Momentum and price behaviour</li><li><span>04</span> Fibonacci & liquidity context</li><li><span>05</span> Bullish, bearish and neutral scenarios</li><li><span>06</span> Entry, stop-loss and three targets</li><li><span>07</span> Drawn trendlines and level markers</li><li><span>08</span> Price alerts for planned levels</li></ul><div class="disclaimer-box">Analysis is probabilistic. No signal can guarantee profit. Always verify price levels against your live chart.</div></aside>
         </div>
       </section>
 
