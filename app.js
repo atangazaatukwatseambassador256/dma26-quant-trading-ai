@@ -1,51 +1,31 @@
 (() => {
-  const pages = ["overview","analyzer","scanner","chat","strategy","journal","settings"];
-  const labels = {overview:"Overview",analyzer:"AI Chart Analyzer",scanner:"Market Scanner",chat:"Quant AI Chat",strategy:"Strategy Lab",journal:"My Analysis",settings:"Settings"};
-  const navButtons = [...document.querySelectorAll("[data-page]")];
-  const pageEls = pages.map(id => document.getElementById("page-"+id));
-  function showPage(id){
-    if(!pages.includes(id)) return;
-    pageEls.forEach(el => el.classList.toggle("active-page",el.id==="page-"+id));
-    navButtons.forEach(btn => btn.classList.toggle("active",btn.dataset.page===id));
-    document.getElementById("pageCrumb").textContent=labels[id];
-    document.getElementById("sidebar").classList.remove("open");
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
+  const pages=["overview","analyzer","scanner","chat","strategy","journal","settings"];
+  const labels={overview:"Overview",analyzer:"AI Chart Analyzer",scanner:"Market Scanner",chat:"Quant AI Chat",strategy:"Strategy Lab",journal:"My Analysis",settings:"Settings"};
+  const navButtons=[...document.querySelectorAll("[data-page]")];
+  const pageEls=pages.map(id=>document.getElementById("page-"+id));
+  function showPage(id){if(!pages.includes(id))return;pageEls.forEach(el=>el.classList.toggle("active-page",el.id==="page-"+id));navButtons.forEach(btn=>btn.classList.toggle("active",btn.dataset.page===id));document.getElementById("pageCrumb").textContent=labels[id];document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
   navButtons.forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.go)));
   document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-
-  const input=document.getElementById("chartFile"), drop=document.getElementById("dropzone"), wrap=document.getElementById("previewWrap"), preview=document.getElementById("chartPreview"), notice=document.getElementById("analysisNotice");
-  let selectedFile=null, objectUrl=null;
+  const input=document.getElementById("chartFile"),drop=document.getElementById("dropzone"),wrap=document.getElementById("previewWrap"),preview=document.getElementById("chartPreview"),notice=document.getElementById("analysisNotice");
+  let selectedFile=null,objectUrl=null;
   function announce(message){notice.textContent=message;notice.hidden=false;}
-  function clearFile(){
-    selectedFile=null;input.value="";wrap.hidden=true;
-    if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
-  }
-  function acceptFile(file){
-    notice.hidden=true;
-    if(!file)return;
-    const allowed=["image/png","image/jpeg","image/webp"];
-    if(!allowed.includes(file.type)){announce("Please choose a PNG, JPG or WEBP image.");return;}
-    if(file.size>10*1024*1024){announce("This image is larger than 10 MB. Please choose a smaller chart screenshot.");return;}
-    clearFile();selectedFile=file;objectUrl=URL.createObjectURL(file);preview.src=objectUrl;
-    document.getElementById("fileName").textContent=file.name;
-    document.getElementById("fileSize").textContent=(file.size/1024/1024).toFixed(2)+" MB · Ready for review";
-    wrap.hidden=false;
-  }
+  function clearFile(){selectedFile=null;input.value="";wrap.hidden=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}}
+  function acceptFile(file){notice.hidden=true;if(!file)return;const allowed=["image/png","image/jpeg","image/webp"];if(!allowed.includes(file.type)){announce("Please choose a PNG, JPG or WEBP image.");return;}if(file.size>10*1024*1024){announce("This image is larger than 10 MB. Please choose a smaller chart screenshot.");return;}clearFile();selectedFile=file;objectUrl=URL.createObjectURL(file);preview.src=objectUrl;document.getElementById("fileName").textContent=file.name;document.getElementById("fileSize").textContent=(file.size/1024/1024).toFixed(2)+" MB · Ready for review";wrap.hidden=false;}
   input.addEventListener("change",()=>acceptFile(input.files[0]));
   document.getElementById("removeImage").addEventListener("click",clearFile);
   ["dragenter","dragover"].forEach(evt=>drop.addEventListener(evt,e=>{e.preventDefault();drop.classList.add("dragover");}));
   ["dragleave","drop"].forEach(evt=>drop.addEventListener(evt,e=>{e.preventDefault();drop.classList.remove("dragover");}));
   drop.addEventListener("drop",e=>acceptFile(e.dataTransfer.files[0]));
-  document.getElementById("prepareAnalysis").addEventListener("click",()=>{
+  document.getElementById("prepareAnalysis").addEventListener("click",async()=>{
     if(!selectedFile){announce("First upload a chart screenshot so there is an image to analyse.");return;}
-    const market=document.getElementById("marketClass").value;
-    const symbol=document.getElementById("symbol").value.trim()||"Not specified";
-    const timeframe=document.getElementById("timeframe").value||"Not specified";
-    const platform=document.getElementById("platform").value;
-    const question=document.getElementById("analysisQuestion").value.trim()||"Provide a structured technical review.";
-    announce("Your chart is selected and the request details are ready. Market: "+market+" · Symbol: "+symbol+" · Timeframe: "+timeframe+" · Platform: "+platform+". The live AI analysis service is not connected yet, so no BUY/SELL signal or analysis has been generated. Your question: "+question);
+    const market=document.getElementById("marketClass").value,symbol=document.getElementById("symbol").value.trim()||"Not specified",timeframe=document.getElementById("timeframe").value||"Not specified",platform=document.getElementById("platform").value,question=document.getElementById("analysisQuestion").value.trim()||"Provide a structured technical review.";
+    const button=document.getElementById("prepareAnalysis");button.disabled=true;announce("Sending your chart to the secure AI analysis endpoint…");
+    try{const imageDataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read chart image."));reader.readAsDataURL(selectedFile);});const response=await fetch("/.netlify/functions/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode:"analyze",imageDataUrl,context:[market,symbol,timeframe,platform].join(" · "),question})});const data=await response.json();if(!response.ok)throw new Error(data.error||"AI analysis request failed.");document.getElementById("analysisText").textContent=data.text;document.getElementById("analysisResult").hidden=false;announce("AI analysis received. Verify all observations and price levels on your live chart.");}
+    catch(error){announce(error.message);}finally{button.disabled=false;}
   });
+  document.getElementById("getQuote").addEventListener("click",async()=>{const symbol=document.getElementById("quoteSymbol").value.trim(),note=document.getElementById("quoteNotice"),out=document.getElementById("quoteResult");note.hidden=false;note.textContent="Requesting quote…";out.hidden=true;try{const r=await fetch("/.netlify/functions/market",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({symbol})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Quote lookup failed.");out.textContent=JSON.stringify(d,null,2);out.hidden=false;note.textContent="Quote returned by provider. Confirm its timestamp and data-plan delay.";}catch(e){note.textContent=e.message;}});
+  document.getElementById("chatForm").addEventListener("submit",async e=>{e.preventDefault();const field=document.getElementById("chatQuestion"),q=field.value.trim();if(!q)return;const messages=document.getElementById("chatMessages"),user=document.createElement("div");user.className="chat-bubble user";user.textContent=q;messages.append(user);field.value="";const waiting=document.createElement("div");waiting.className="chat-bubble assistant";waiting.textContent="Thinking…";messages.append(waiting);try{const r=await fetch("/.netlify/functions/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode:"chat",question:q})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Chat request failed.");waiting.textContent=d.text;}catch(err){waiting.textContent=err.message;}});
+  document.getElementById("runBacktest").addEventListener("click",async()=>{const note=document.getElementById("backtestNotice"),out=document.getElementById("backtestResult");note.hidden=false;out.hidden=true;try{const bars=JSON.parse(document.getElementById("backtestBars").value),payload={bars,fastPeriod:Number(document.getElementById("fastPeriod").value),slowPeriod:Number(document.getElementById("slowPeriod").value),feeBps:Number(document.getElementById("feeBps").value),slippageBps:Number(document.getElementById("slippageBps").value)};note.textContent="Running historical test…";const r=await fetch("/.netlify/functions/backtest",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Backtest failed.");out.textContent=JSON.stringify(d,null,2);out.hidden=false;note.textContent="Test completed. Review the assumptions and limitations before interpreting the metrics.";}catch(err){note.textContent=err.message;}});
   window.addEventListener("beforeunload",()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);});
 })();
