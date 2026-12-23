@@ -4,7 +4,7 @@ This repository now includes Netlify Function endpoints and a dedicated Supabase
 
 ## Netlify Functions
 - `/.netlify/functions/health` — reports whether required environment variables are present.
-- `/.netlify/functions/ai` — chart-image analysis (`mode: "analyze"`) and AI chat (`mode: "chat"`) using the OpenAI Responses API.
+- `/.netlify/functions/ai` — chart-image analysis (`mode: "analyze"`) and AI chat (`mode: "chat"`) using the OpenAI Responses API. Chart mode returns a structured signal, trend classification, proposed trade levels and normalized drawing annotations.
 - `/.netlify/functions/market` — instrument quote lookup using Twelve Data.
 - `/.netlify/functions/backtest` — deterministic moving-average regime backtest over supplied OHLC candles.
 
@@ -21,6 +21,9 @@ Chart analysis: POST `/.netlify/functions/ai` JSON with `mode`, `imageDataUrl` (
 Chat: POST the same endpoint with `mode: "chat"`, `question`, and optional `context`.
 Quote: POST `/.netlify/functions/market` with `symbol`.
 Backtest: POST `/.netlify/functions/backtest` with `bars` (array of objects containing numeric `close`), `fastPeriod`, `slowPeriod`, `feeBps`, and `slippageBps`.
+
+## Chart plans and alerts
+The chart analyzer renders AI-proposed trendline/level overlays on the uploaded screenshot and displays the action label, entry, stop, up to three targets, confidence, rationale and invalidation. These are estimates derived from the image, not exchange-verified chart coordinates. The analyzer attempts to obtain a fresh quote before asking for the signal; if no quote is available, it explicitly tells the model not to claim an immediate entry. Price alerts poll the quote endpoint about every 30 seconds while the browser tab remains open and can show browser notifications. They are not server-side, guaranteed-delivery alerts and stop when the page closes.
 
 ## Backtest limitations
 The included engine is an initial long/short moving-average regime test. It uses next-candle returns and configurable fee/slippage assumptions. It is not yet a full strategy builder, multi-asset portfolio simulator, walk-forward test, or institutional-grade execution simulator. Expand and validate before relying on it.
