@@ -2,25 +2,38 @@
 
 Premium dark navy-and-gold multi-market chart-analysis workspace.
 
-## Current frontend build
+## Frontend currently committed
 - Responsive dashboard and navigation
-- Chart screenshot upload, drag-and-drop, local preview and PNG/JPG/WEBP validation (10 MB maximum)
+- Chart screenshot upload, drag-and-drop, local preview and PNG/JPG/WEBP validation
 - Market, symbol, timeframe, platform and analysis-question fields
 - Honest status messages for services not yet connected
 
-**Important:** The current chart workflow previews the image and prepares request details. It does not yet send the image to an AI model or generate real trading analysis.
+## Backend foundation now committed
+Netlify Functions in `netlify/functions`:
+- `health.mjs`: backend and environment configuration status
+- `ai.mjs`: chart-image analysis and Quant AI chat through the OpenAI Responses API
+- `market.mjs`: quote lookup through Twelve Data
+- `backtest.mjs`: initial moving-average historical test using supplied candle data
 
-## Product direction
-Forex, cryptocurrency, stocks, indices and commodities; chart structure, trend, support/resistance, Fibonacci, liquidity context, multi-timeframe comparison and scenario-based planning. Users make their own decisions. No automatic order execution.
+Database foundation:
+- `supabase/schema.sql`: saved-analysis table with row-level security and owner-only policies
+- `BACKEND_SETUP.md`: setup instructions, request examples, environment variables and production checklist
 
-## Run
-Open index.html in a browser or serve the repository root with a static web server.
+## Important status
+These backend components are committed but are **not yet deployed or connected to live provider accounts**. They require server-side Netlify environment variables and a separate Supabase project. A configured environment variable is not proof of a successful provider integration; test each endpoint after deployment.
 
-## Required before production
-1. Secure backend endpoint and AI vision model. Never expose provider API keys in browser JavaScript.
-2. Market-data provider for live quotes, news and scanner.
-3. Authentication and database for saved analyses.
-4. Historical data and backtesting engine with costs and out-of-sample validation.
-5. Privacy, security, rate limits, monitoring and deployment tests.
+## Required server-side Netlify environment variables
+- `OPENAI_API_KEY` — required for chart vision analysis and AI chat
+- `OPENAI_MODEL` — optional model override; default is `gpt-4.1-mini`
+- `TWELVE_DATA_API_KEY` — required for market quote lookup
 
-No guaranteed accuracy or profit. Do not fabricate live prices, news, backtests or trading signals. Store secrets only as server-side environment variables.
+Never put provider secrets or Supabase service-role keys in browser JavaScript or GitHub.
+
+## Supabase setup
+Create a **new dedicated Supabase project** for DMA 26 Quant Trading AI. Do not reuse the existing DMA 26 Chat project. Apply `supabase/schema.sql` in the new project's SQL Editor. Frontend authentication/session wiring and saved-analysis UI still need to be completed and tested against that project.
+
+## Backtest limitations
+The initial engine tests a long/short moving-average regime on supplied close prices, applying fee and slippage assumptions and next-candle returns. It is not yet a complete strategy builder, multi-asset portfolio simulator, walk-forward test, or institutional-grade execution model. Historical data quality and market-specific contract rules matter.
+
+## Product boundaries
+Markets: forex, cryptocurrency, stocks, indices and commodities. The product provides educational, probabilistic analysis; it does not guarantee accuracy or profit and does not execute broker orders.
