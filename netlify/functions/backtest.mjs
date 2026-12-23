@@ -7,6 +7,7 @@ export async function handler(event) {
   const fast = Math.round(clampNumber(body.fastPeriod, 2, 100, 10));
   const slow = Math.round(clampNumber(body.slowPeriod, fast + 1, 300, 30));
   if (slow <= fast) return json(400, { error: "Slow moving-average period must be greater than fast period." });
+  if (bars.length <= slow + 2) return json(400, { error: "Provide more candles than the slow period (at least slow period plus 3)." });
   const feeBps = clampNumber(body.feeBps, 0, 200, 2);
   const slippageBps = clampNumber(body.slippageBps, 0, 200, 1);
   const closes = bars.map(b => Number(b.close));
