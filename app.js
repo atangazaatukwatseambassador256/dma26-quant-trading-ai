@@ -30,19 +30,21 @@
   function renderAnalysis(a,imageDataUrl,symbol,timeframe){
     lastAnalysisSymbol=symbol;document.getElementById("analysisChartImage").src=imageDataUrl;
     const summary=document.getElementById("signalSummary");summary.replaceChildren();
-    const items=[["SIGNAL",a.action],["MARKET",a.trend],["EXECUTION",a.execution_status],["CONFIDENCE",Math.round(a.confidence)+"%"]];
+    const items=[["ANALYSIS MODE",a.action],["TREND",a.trend],["CHART QUALITY",a.chart_quality||"UNKNOWN"],["EVIDENCE",a.evidence_quality||"UNKNOWN"]];
     items.forEach(([k,v])=>{const card=document.createElement("div");card.className="signal-card";const label=document.createElement("small");label.textContent=k;const val=document.createElement("strong");val.textContent=v;card.append(label,val);summary.append(card);});
     const svg=document.getElementById("chartAnnotations");svg.replaceChildren();
     const ns="http://www.w3.org/2000/svg";
     (a.annotations||[]).forEach(item=>{const line=document.createElementNS(ns,"line");line.setAttribute("x1",item.x1);line.setAttribute("y1",item.y1);line.setAttribute("x2",item.x2);line.setAttribute("y2",item.y2);line.setAttribute("class","annotation-"+item.kind);svg.append(line);const text=document.createElementNS(ns,"text");text.setAttribute("x",Math.min(970,Math.max(12,item.x2)));text.setAttribute("y",Math.min(985,Math.max(18,item.y2-8)));text.setAttribute("class","annotation-label");text.textContent=item.label;svg.append(text);});
     const plan=document.getElementById("tradePlan");plan.replaceChildren();
-    const heading=document.createElement("h3");heading.textContent=(a.instrument||symbol)+" · "+(a.timeframe||timeframe)+" · Analysed "+new Date().toLocaleString();plan.append(heading);
-    const grid=document.createElement("div");grid.className="levels-grid";
-    [["ENTRY",a.entry],["STOP LOSS",a.stop_loss],["TAKE PROFIT 1",a.take_profit_1],["TAKE PROFIT 2",a.take_profit_2],["TAKE PROFIT 3",a.take_profit_3]].forEach(([label,value])=>{const el=document.createElement("div");el.className="level-card";const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=safePrice(value);el.append(l,v);grid.append(el);});plan.append(grid);
-    const status=document.createElement("p");status.className="trade-condition";status.textContent="Entry instruction: "+(a.entry_condition||"No reliable entry instruction available.")+" Execution status: "+a.execution_status+". Invalidation: "+(a.invalidation||"Not specified.");plan.append(status);
-    const rr=document.createElement("p");rr.className="trade-condition";rr.textContent="Risk/reward: "+(a.risk_reward||"Not available")+" · Confidence: "+a.confidence+"% — "+(a.confidence_note||"");plan.append(rr);
-    const list=document.createElement("ul");(a.rationale||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;list.append(li);});plan.append(list);
-    const risk=document.createElement("p");risk.className="risk-note";risk.textContent=(a.risks||[]).join(" · ")+" "+(a.missing_information||[]).join(" · ");plan.append(risk);
+    const heading=document.createElement("h3");heading.textContent=(a.instrument||symbol)+" · "+(a.timeframe||timeframe)+" · Chart reviewed "+new Date().toLocaleString();plan.append(heading);
+    const readout=document.getElementById("marketReadout");readout.replaceChildren();
+    function addReadoutSection(title,items){const section=document.createElement("section");section.className="readout-section";const h=document.createElement("h4");h.textContent=title;section.append(h);if(!items||!items.length){const p=document.createElement("p");p.textContent="Not clearly identifiable from the supplied screenshot.";section.append(p);}else{const ul=document.createElement("ul");items.forEach(item=>{const li=document.createElement("li");li.textContent=typeof item==="string"?item:(item.event+" · "+item.direction+" · "+item.description+(item.confirmed?" (confirmed)":" (not confirmed)"));ul.append(li);});section.append(ul);}readout.append(section);}
+    const quality=document.createElement("p");quality.className="readout-quality";quality.textContent="CHART READABILITY: "+(a.chart_readability||"Not assessed")+". Overall structure: "+(a.market_structure||"Insufficient evidence.")+". Evidence grade: "+(a.evidence_quality||"UNKNOWN")+". This is descriptive chart research, not a trade instruction.";readout.append(quality);
+    addReadoutSection("What is directly visible",a.observed_facts);
+    addReadoutSection("Swing highs, lows & structure",a.swing_structure);
+    addReadoutSection("Market phases & price behaviour",a.market_phases);
+    addReadoutSection("Structure events (BOS / CHOCH / sweeps / rejection)",a.structure_events);
+    const note=document.createElement("p");note.className="risk-note";note.textContent="No BUY/SELL instruction or entry/stop/target is generated. Confirm any interpretation with additional timeframes and current market data. "+(a.missing_information||[]).join(" · ");readout.append(note);
     const patternBox=document.getElementById("patternResults");patternBox.replaceChildren();
     const patterns=a.candlestick_patterns||[];
     if(!patterns.length){const p=document.createElement("p");p.textContent="No clearly identifiable candlestick pattern was found in the visible candles.";patternBox.append(p);}
@@ -58,7 +60,7 @@
     zones.forEach(zone=>{const card=document.createElement("article");card.className="zone-card "+zone.kind;const title=document.createElement("strong");title.textContent=zone.label+" · "+zone.kind.toUpperCase();const range=document.createElement("span");range.textContent=zone.zone_low!=null&&zone.zone_high!=null?"Zone: "+zone.zone_low+" – "+zone.zone_high:"Reference price: "+safePrice(zone.price);const strength=document.createElement("small");strength.textContent=zone.strength.toUpperCase()+" · "+zone.reason;card.append(title,range,strength);zoneBox.append(card);});
     const confluence=document.getElementById("confluencePanel");confluence.textContent="OVERALL SIGNAL CONFLUENCE: "+(a.overall_confluence||"INSUFFICIENT DATA").replaceAll("_"," ")+" — compare the primary signal with the counter-signals before taking risk.";
     document.getElementById("analysisText").textContent=JSON.stringify(a,null,2);
-    activeAlerts=a.alert_levels||[];document.getElementById("alertStatus").textContent=activeAlerts.length?"Ready to monitor "+activeAlerts.length+" price levels for "+(a.instrument||symbol)+".":"No reliable alert levels were identified.";
+    activeAlerts=[];document.getElementById("alertStatus").textContent="Trade alerts are disabled in analysis-only mode. This report describes chart evidence, not an instruction to trade.";
   }
   document.getElementById("monitorAlerts").addEventListener("click",async()=>{
     const status=document.getElementById("alertStatus");
