@@ -7,6 +7,8 @@ Premium dark navy-and-gold multi-market chart-analysis workspace.
 - Chart screenshot upload, drag-and-drop, local preview and PNG/JPG/WEBP validation
 - Structured chart-analysis response with trend classification, BUY/SELL/WAIT/NO TRADE, proposed entry, stop-loss and up to three take-profit levels
 - AI-generated chart overlay annotations for trendlines and support/resistance/entry/stop/target levels
+- Recognition of visible candlestick patterns including hammer, inverted hammer, pin bars, harami, engulfing, doji, shooting star and multi-candle reversals
+- Explicit opposing/counter-signals, signal confluence and support/resistance zones with ranges and strength
 - Price-alert monitoring using the market quote endpoint and browser notifications while the page remains open
 - Market, symbol, timeframe, platform and analysis-question fields
 - Honest status messages for services not yet connected
