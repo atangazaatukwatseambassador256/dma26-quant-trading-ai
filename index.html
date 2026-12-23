@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="DMA 26 Quant Trading AI — a multi-market chart analysis workspace. Upload a chart, explore market structure and make your own informed decisions.">
+  <title>DMA 26 Quant Trading AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="DMA 26 home">
+        <span class="brand-mark">D<span>26</span></span>
+        <span class="brand-copy"><strong>DMA 26</strong><small>QUANT TRADING AI</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◈</span> Overview</button>
+        <button class="nav-item" data-page="analyzer"><span class="nav-icon">⌁</span> AI Chart Analyzer <i class="nav-new">CORE</i></button>
+        <button class="nav-item" data-page="scanner"><span class="nav-icon">▦</span> Market Scanner</button>
+        <button class="nav-item" data-page="chat"><span class="nav-icon">◌</span> Quant AI Chat</button>
+        <button class="nav-item" data-page="strategy"><span class="nav-icon">⌘</span> Strategy Lab</button>
+        <button class="nav-item" data-page="journal"><span class="nav-icon">▤</span> My Analysis</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-promo"><span class="promo-orb">✧</span><strong>Think in probabilities.</strong><p>Build a clearer view of the markets, one chart at a time.</p></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar">A</div><div><strong>Guest workspace</strong><small>Local preview mode</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">DMA 26 <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="market-status"><i></i> ANALYSIS WORKSPACE</span><button class="icon-button" title="Notifications" aria-label="Notifications">♧</button><div class="top-avatar">A</div></div>
+      </header>
+
+      <section class="page active-page" id="page-overview">
+        <div class="hero-panel">
+          <div class="hero-grid"></div><div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENCE FOR EVERY MARKET</div>
+            <h1>See the market<br>with <em>greater clarity.</em></h1>
+            <p>Bring your charts. Explore the structure. Understand the possibilities. Your decisions stay in your hands.</p>
+            <div class="hero-actions"><button class="button button-gold" data-go="analyzer"> <span>＋</span> Analyse a chart</button><button class="button button-ghost" data-go="scanner">Explore markets <span>↗</span></button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="chart-glow"></div><div class="mini-chart"><div class="chart-top"><span>MARKET STRUCTURE</span><span class="chart-dot"></span></div><div class="candles"><i style="height:32%"></i><i class="down" style="height:45%"></i><i style="height:39%"></i><i style="height:56%"></i><i style="height:49%"></i><i class="down" style="height:37%"></i><i style="height:62%"></i><i style="height:72%"></i><i class="down" style="height:59%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i></div><div class="chart-line"></div><div class="chart-foot"><span>STRUCTURE · MOMENTUM · CONTEXT</span><b>DMA 26</b></div></div><div class="floating-tag tag-top">QUANT INTELLIGENCE <b>✧</b></div><div class="floating-tag tag-bottom"><span class="pulse"></span> YOUR EDGE IS CLARITY</div></div>
+          <div class="hero-watermark">DMA 26</div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow muted">YOUR MARKET TOOLKIT</div><h2>Everything starts with a better question.</h2></div><span class="section-note">TOOLS FOR A MORE STRUCTURED VIEW</span></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-main" data-go="analyzer"><span class="feature-icon gold-icon">⌁</span><span class="feature-kicker">01 / CORE TOOL</span><h3>AI Chart Analyzer</h3><p>Upload a screenshot from MT5, TradingView or another charting platform to prepare a structured analysis.</p><span class="feature-link">Open chart analyzer <b>↗</b></span><span class="card-watermark">01</span></button>
+          <button class="feature-card" data-go="scanner"><span class="feature-icon blue-icon">▦</span><span class="feature-kicker">02 / DISCOVERY</span><h3>Market Scanner</h3><p>Explore instruments across forex, crypto, stocks, indices and commodities.</p><span class="feature-link">Explore markets <b>↗</b></span><span class="card-watermark">02</span></button>
+          <button class="feature-card" data-go="chat"><span class="feature-icon purple-icon">◌</span><span class="feature-kicker">03 / LEARN</span><h3>Quant AI Chat</h3><p>Ask questions about chart patterns, risk, market structure and trading concepts.</p><span class="feature-link">Open AI chat <b>↗</b></span><span class="card-watermark">03</span></button>
+          <button class="feature-card" data-go="strategy"><span class="feature-icon green-icon">⌘</span><span class="feature-kicker">04 / RESEARCH</span><h3>Strategy Lab</h3><p>Plan a strategy and prepare it for disciplined historical testing.</p><span class="feature-link">Enter strategy lab <b>↗</b></span><span class="card-watermark">04</span></button>
+        </div>
+        <div class="bottom-note"><span>✧</span><p><strong>Built around informed decisions.</strong> DMA 26 provides analytical support—not guaranteed outcomes or automatic trade execution.</p></div>
+      </section>
+
+      <section class="page" id="page-analyzer">
+        <div class="page-intro"><div class="eyebrow muted">CORE INTELLIGENCE TOOL</div><h1>AI Chart <em>Analyzer</em></h1><p>Upload a clear chart screenshot. Add its context to prepare an analysis request.</p></div>
+        <div class="analyzer-layout">
+          <div class="panel upload-panel">
+            <div class="panel-title"><div><span class="step-number">01</span><h3>Upload your chart</h3></div><span class="subtle-label">PNG · JPG · WEBP · MAX 10 MB</span></div>
+            <label class="dropzone" id="dropzone" for="chartFile"><input id="chartFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">↑</span><strong>Drop your chart image here</strong><span>or <u>browse files</u> from your device</span><small>MT5 · TradingView · Exness · Other platforms</small></label>
+            <div class="preview-wrap" id="previewWrap" hidden><img id="chartPreview" alt="Selected chart preview"><div class="preview-info"><strong id="fileName">Chart image</strong><span id="fileSize"></span></div><button class="text-button" id="removeImage" type="button">Remove image</button></div>
+            <div class="field-grid">
+              <label>Market class<select id="marketClass"><option>Forex</option><option>Cryptocurrency</option><option>Stocks</option><option>Indices</option><option>Commodities</option></select></label>
+              <label>Symbol / instrument<input id="symbol" type="text" placeholder="e.g. EURUSD, XAUUSD, BTCUSD"></label>
+              <label>Chart timeframe<select id="timeframe"><option value="">Choose timeframe</option><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option><option>W1</option><option>MN</option></select></label>
+              <label>Charting platform<select id="platform"><option>MetaTrader 5</option><option>TradingView</option><option>Exness</option><option>Other</option></select></label>
+            </div>
+            <label class="full-label">What would you like to understand? <textarea id="analysisQuestion" rows="3" placeholder="e.g. Identify the trend, key support/resistance and possible scenarios."></textarea></label>
+            <button class="button button-gold button-wide" id="prepareAnalysis">Prepare analysis request <span>→</span></button>
+            <p class="form-hint">Your image is previewed in this browser. A live AI analysis service has not yet been connected.</p>
+            <div class="notice" id="analysisNotice" role="status" hidden></div>
+          </div>
+          <aside class="panel analysis-side"><div class="side-orb">✧</div><div class="eyebrow muted">ANALYSIS FRAMEWORK</div><h3>What a structured review should cover</h3><ul class="check-list"><li><span>01</span> Trend & market structure</li><li><span>02</span> Support and resistance zones</li><li><span>03</span> Momentum and price behaviour</li><li><span>04</span> Fibonacci & liquidity context</li><li><span>05</span> Bullish, bearish and neutral scenarios</li><li><span>06</span> Risk, invalidation & trade planning</li></ul><div class="disclaimer-box">Analysis is probabilistic. No signal can guarantee profit. Always verify price levels against your live chart.</div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-scanner">
+        <div class="page-intro"><div class="eyebrow muted">CROSS-MARKET DISCOVERY</div><h1>Market <em>Scanner</em></h1><p>A workspace for exploring the instruments you follow.</p></div>
+        <div class="panel coming-panel"><div class="coming-icon">▦</div><div class="eyebrow muted">LIVE DATA CONNECTION REQUIRED</div><h2>Your global market view starts here.</h2><p>Live quotes, market movers, volatility filters and multi-timeframe scanning require a connected market-data provider. No live prices are being displayed in this preview.</p><div class="asset-pills"><span>FOREX</span><span>CRYPTO</span><span>STOCKS</span><span>INDICES</span><span>COMMODITIES</span></div></div>
+      </section>
+      <section class="page" id="page-chat">
+        <div class="page-intro"><div class="eyebrow muted">ASK · EXPLORE · UNDERSTAND</div><h1>Quant AI <em>Chat</em></h1><p>A place to ask follow-up questions about your market research.</p></div>
+        <div class="panel coming-panel"><div class="coming-icon">◌</div><div class="eyebrow muted">AI SERVICE NOT CONNECTED</div><h2>Make every question count.</h2><p>The chat interface will be connected to a secure AI service after its provider and API credentials are configured. It will not invent answers or pretend to analyse markets before that connection is active.</p></div>
+      </section>
+      <section class="page" id="page-strategy">
+        <div class="page-intro"><div class="eyebrow muted">TEST IDEAS WITH DISCIPLINE</div><h1>Strategy <em>Lab</em></h1><p>Define your rules before evaluating a trading idea.</p></div>
+        <div class="panel coming-panel"><div class="coming-icon">⌘</div><div class="eyebrow muted">BACKTEST ENGINE REQUIRED</div><h2>From hypothesis to evidence.</h2><p>Historical candles, spread and fee assumptions, out-of-sample validation and performance metrics must be connected before backtest results can be calculated. This preview does not fabricate performance figures.</p></div>
+      </section>
+      <section class="page" id="page-journal">
+        <div class="page-intro"><div class="eyebrow muted">YOUR RESEARCH HISTORY</div><h1>My <em>Analysis</em></h1><p>Keep track of your chart reviews and trading ideas.</p></div>
+        <div class="panel coming-panel"><div class="coming-icon">▤</div><div class="eyebrow muted">ACCOUNT & DATABASE REQUIRED</div><h2>Your research, organised.</h2><p>Saved analysis across devices requires secure sign-in and a database. This preview does not claim to save records to an online account.</p></div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow muted">WORKSPACE PREFERENCES</div><h1>App <em>Settings</em></h1><p>Configuration for the DMA 26 workspace.</p></div>
+        <div class="panel settings-panel"><div class="settings-row"><div><strong>Workspace</strong><p>DMA 26 Quant Trading AI</p></div><span class="setting-value">Preview</span></div><div class="settings-row"><div><strong>Theme</strong><p>Dark navy · champagne gold</p></div><span class="setting-value">Active</span></div><div class="settings-row"><div><strong>AI provider</strong><p>Not connected</p></div><span class="setting-value warning">Setup required</span></div><div class="settings-row"><div><strong>Market data</strong><p>Not connected</p></div><span class="setting-value warning">Setup required</span></div></div>
+      </section>
+      <footer class="app-footer"><span>© 2026 DMA 26 QUANT TRADING AI</span><span>BUILT FOR CLARITY · NOT CERTAINTY</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
