@@ -4,7 +4,7 @@ This repository now includes Netlify Function endpoints and a dedicated Supabase
 
 ## Netlify Functions
 - `/.netlify/functions/health` — reports whether required environment variables are present.
-- `/.netlify/functions/ai` — chart-image analysis (`mode: "analyze"`) and AI chat (`mode: "chat"`) using the OpenAI Responses API. Chart mode returns a structured signal, trend classification, proposed trade levels and normalized drawing annotations.
+- `/.netlify/functions/ai` — chart-image analysis (`mode: "analyze"`) and AI chat (`mode: "chat"`) using the OpenAI Responses API. Chart mode returns a structured signal, trend classification, proposed trade levels and normalized drawing annotations. It also identifies clearly visible candlestick formations (hammer, inverted hammer, pin bars, harami, engulfing, doji, shooting star and other common patterns), displays opposing/counter-signals, grades overall confluence and reports support/resistance as price zones with ranges and strength where readable.
 - `/.netlify/functions/market` — instrument quote lookup using Twelve Data.
 - `/.netlify/functions/backtest` — deterministic moving-average regime backtest over supplied OHLC candles.
 
